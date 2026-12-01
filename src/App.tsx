@@ -57,6 +57,7 @@ const NexusShell: React.FC = () => {
     authError,
     signInWithGoogle,
     logout,
+    refreshProfile,
     updateProfile,
   } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
@@ -215,6 +216,20 @@ const NexusShell: React.FC = () => {
         </header>
 
         <main>
+          {authError && (
+            <div className="content-container" style={{ paddingBottom: 0 }}>
+              <div className="banner banner-error">
+                <span>Workspace connection issue: {authError}</span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={refreshProfile}
+                >
+                  Retry Connection
+                </button>
+              </div>
+            </div>
+          )}
           {activeTab === 'dashboard' && <DashboardView onNavigate={navigate} />}
           {activeTab === 'planner' && <DailyPlannerView />}
           {activeTab === 'roadmap' && <RoadmapView />}

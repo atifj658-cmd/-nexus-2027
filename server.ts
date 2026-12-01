@@ -1398,6 +1398,10 @@ app.put('/api/weekly-review', requireAuth, async (req: AuthRequest, res) => {
 async function startServer() {
   const httpServer = http.createServer(app);
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

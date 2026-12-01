@@ -22,10 +22,13 @@ export async function apiRequest<T>(
   });
 
   if (!response.ok) {
-    let message = `Request failed (${response.status})`;
+    const method = (options.method || 'GET').toUpperCase();
+    let message = `${method} ${path} failed (${response.status})`;
     try {
       const payload = (await response.json()) as { error?: string };
-      if (payload?.error) message = payload.error;
+      if (payload?.error) {
+        message = `${payload.error} (${response.status} on ${method} ${path})`;
+      }
     } catch {
       // ignore non-json error response
     }

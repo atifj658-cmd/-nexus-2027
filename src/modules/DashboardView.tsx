@@ -133,7 +133,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
     );
   }
 
-  if (!data) return null;
+  if (!data) {
+    return (
+      <div className="content-container">
+        <div className="panel">
+          <div className="empty-state">
+            <p>Unable to load Dashboard data right now.</p>
+            <button type="button" className="btn btn-primary btn-sm" onClick={fetchDashboard}>
+              Reload Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const activeTasks = data.todayTasks.filter((t) => t.status !== 'skipped');
   const completedTodayCount = activeTasks.filter((t) => t.status === 'completed').length;

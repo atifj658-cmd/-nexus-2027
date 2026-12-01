@@ -74,7 +74,33 @@ export const HabitTrackerView: React.FC = () => {
     );
   }
 
-  if (!data) return null;
+  if (error && !data) {
+    return (
+      <div className="content-container">
+        <div className="banner banner-error">
+          <span>{error}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={loadHabits}>
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="content-container">
+        <div className="panel">
+          <div className="empty-state">
+            <p>Unable to load Habit Tracker right now.</p>
+            <button type="button" className="btn btn-primary btn-sm" onClick={loadHabits}>
+              Reload Habits
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const isDone = (habitId: number, dateStr: string) =>
     data.logs.some((l) => l.habitId === habitId && l.logDate === dateStr && l.completed);

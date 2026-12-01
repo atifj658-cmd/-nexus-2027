@@ -26,6 +26,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loadProfile = async (user: User) => {
     const data = await apiRequest<{ user: UserProfile }>(user, '/api/me');
     setProfile(data.user);
+    setAuthError(null);
     document.documentElement.setAttribute('data-theme', data.user.themePreference || 'dark');
   };
 
@@ -60,11 +61,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     await signOut(auth);
     setProfile(null);
+    setAuthError(null);
   };
 
   const refreshProfile = async () => {
     if (!firebaseUser) return;
-    await loadProfile(firebaseUser);
+    setAuthError(null);
+    try {
+      await loadProfile(firebaseUser);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Unable to initialize workspace.');
+    }
   };
 
   const updateProfile = async (patch: Partial<UserProfile>) => {

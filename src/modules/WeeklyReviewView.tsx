@@ -113,7 +113,33 @@ export const WeeklyReviewView: React.FC = () => {
     );
   }
 
-  if (!data) return null;
+  if (error && !data) {
+    return (
+      <div className="content-container">
+        <div className="banner banner-error">
+          <span>{error}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={loadReview}>
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="content-container">
+        <div className="panel">
+          <div className="empty-state">
+            <p>Unable to load Weekly Review right now.</p>
+            <button type="button" className="btn btn-primary btn-sm" onClick={loadReview}>
+              Reload Weekly Review
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="content-container">
