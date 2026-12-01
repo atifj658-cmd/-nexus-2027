@@ -1,0 +1,8 @@
+{
+  "name": "NEXUS 2027",
+  "description": "Personal Life Operating System for 2027 career, DocMind FYP, Islamic development, habits, learning, reading, and weekly reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
